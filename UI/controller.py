@@ -55,7 +55,7 @@ class Controller:
             self._view.show_alert("Seleziona prima una stazione dal menu a tendina.")
             return
 
-        raggiungibili = self._model.get_reachable(self._current_stazione)
+        raggiungibili = self._model.get_reachable_iterative(self._current_stazione)
         self._view.lista_visualizzazione.controls.clear()
         self._view.lista_visualizzazione.controls.append(
             ft.Text(f"Da '{self._current_stazione.nome}' è possibile raggiungere in treno {len(raggiungibili)} stazioni:"))
