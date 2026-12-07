@@ -119,24 +119,23 @@ class Model:
         return a
 
     def get_reachable_iterative(self, start):
-        visitati = []
-        da_visitare = [start]  #lista co già dentro start poi da togliere
-
+        visitati = [] #ci aggiungo le stazioni trovate senza duplicati
+        da_visitare = [start]  #lista con già dentro start poi da togliere, qua si mettono tutte le stazioni visitate
+        # che però devo visitare bene a loro volta come ho fatto all'inizio con start per trovare i loro di vicini
         while da_visitare:
             nodo_corrente = da_visitare.pop(0)  # Estrae il primo elemento della lista (indice 0)
             for vicino in self.G.neighbors(nodo_corrente):
                 if vicino not in visitati and vicino != start:
                     visitati.append(vicino)
                     da_visitare.append(vicino)
-
         return visitati
+
 
     def get_reachable_recursive(self, start):
         visitati = []
         self._ricorsione(start, visitati)
         visitati.remove(start)  # Rimuove il nodo di partenza come richiesto
         return visitati
-
     def _ricorsione(self, nodo, visitati):
         visitati.append(nodo)
         for vicino in self.G.neighbors(nodo):
